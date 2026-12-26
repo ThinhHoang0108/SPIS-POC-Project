@@ -150,7 +150,7 @@ Each red frame in a screenshot has a number. The table below the picture explain
 
 The start page of the app. Sales employees and approvers see every request with its customer, status, Sales Order and deadline.
 
-![List of approval requests with filters, actions, Sales Order, status and overdue flag marked](images/01-request-list.png)
+![List of approval requests with filters, actions, Sales Order, status and overdue flag marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/01-request-list.png)
 
 | Frame | Meaning |
 |---|---|
@@ -166,7 +166,7 @@ The start page of the app. Sales employees and approvers see every request with 
 
 A dialog asks for customer, sales organization, distribution channel, division, base amount and currency. SAP then keeps the input as a draft. After each change the server recalculates the request, and the page refreshes the fields that depend on it.
 
-![New request with limit, discount amount, discount percentage and net amount marked](images/02-create-request.png)
+![New request with limit, discount amount, discount percentage and net amount marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/02-create-request.png)
 
 | Frame | Meaning |
 |---|---|
@@ -177,7 +177,7 @@ A dialog asks for customer, sales organization, distribution channel, division, 
 
 The backend refuses wrong input when the user saves:
 
-![Error message for a discount above the base amount](images/02-validation.png)
+![Error message for a discount above the base amount](https://thinhhoang0108.github.io/SPIS-POC-Project/images/02-validation.png)
 
 | Frame | Meaning |
 |---|---|
@@ -191,7 +191,7 @@ The backend refuses wrong input when the user saves:
 
 A request has one or more items. Product, plant and unit are mandatory, and the quantity must be above zero. Submit is refused when the item amounts do not add up to the net amount of the request.
 
-![Eight order items with product, quantity, plant and net amount marked](images/03-order-items.png)
+![Eight order items with product, quantity, plant and net amount marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/03-order-items.png)
 
 | Frame | Meaning |
 |---|---|
@@ -206,7 +206,7 @@ A request has one or more items. Product, plant and unit are mandatory, and the 
 
 A request above the limit waits for the approver. The buttons depend on the status, so a decision is only possible while the request is pending.
 
-![Pending request with decision buttons, discount, limit, status and amounts marked](images/04-pending-approval.png)
+![Pending request with decision buttons, discount, limit, status and amounts marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/04-pending-approval.png)
 
 | Frame | Meaning |
 |---|---|
@@ -219,7 +219,7 @@ A request above the limit waits for the approver. The buttons depend on the stat
 
 Reject and Return for Correction ask for a reason:
 
-![Reject dialog with the mandatory reason marked](images/04-reject-dialog.png)
+![Reject dialog with the mandatory reason marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/04-reject-dialog.png)
 
 | Frame | Meaning |
 |---|---|
@@ -228,7 +228,7 @@ Reject and Return for Correction ask for a reason:
 
 Every step is logged. This request was rejected, revised and then approved automatically:
 
-![Approval history with five steps marked](images/04-approval-history.png)
+![Approval history with five steps marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/04-approval-history.png)
 
 | Frame | Meaning |
 |---|---|
@@ -251,7 +251,7 @@ The approver receives a mail with the main figures and two buttons.
 
 Mails also go out for approvals, rejections, returns, reminders, escalations and overdue requests. A mail that could not be sent appears as an exception and can be sent again with Retry Notification.
 
-![Approval mail with request, discount against limit, buttons and security note marked](images/05-mail-approval.png)
+![Approval mail with request, discount against limit, buttons and security note marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-approval.png)
 
 | Frame | Meaning |
 |---|---|
@@ -260,7 +260,7 @@ Mails also go out for approvals, rejections, returns, reminders, escalations and
 | 3 | Buttons for the decision |
 | 4 | Note that sign-in and confirmation are required |
 
-![Confirmation page with current values, mandatory reason and confirm button marked](images/05-mail-confirm-page.png)
+![Confirmation page with current values, mandatory reason and confirm button marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-confirm-page.png)
 
 | Frame | Meaning |
 |---|---|
@@ -276,7 +276,7 @@ Both pictures were rendered from the HTML templates of the program with the data
 
 A rejected or returned request can be corrected and submitted again. Each submission is saved as a version with its amounts, risk, decision and reason.
 
-![Two versions of a request with decisions, reason and changes marked](images/06-versions.png)
+![Two versions of a request with decisions, reason and changes marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/06-versions.png)
 
 | Frame | Meaning |
 |---|---|
@@ -287,7 +287,7 @@ A rejected or returned request can be corrected and submitted again. Each submis
 
 Compare Versions puts all versions of a request side by side:
 
-![Comparison of three versions with changed values, risk, status and reasons marked](images/06-compare-versions.png)
+![Comparison of three versions with changed values, risk, status and reasons marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/06-compare-versions.png)
 
 | Frame | Meaning |
 |---|---|
@@ -305,7 +305,7 @@ SPIS counts the hours since the submission. A first reminder is due after 4 hour
 
 The exception list shows what is wrong with a request and what to do about it.
 
-![Deadline and exceptions of an overdue request with six fields marked](images/07-deadline-exceptions.png)
+![Deadline and exceptions of an overdue request with six fields marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/07-deadline-exceptions.png)
 
 | Frame | Meaning |
 |---|---|
@@ -343,7 +343,7 @@ Before the decision the approver sees a score from 0 to 100, built from five fac
 
 A total of 70 or more is High. A total of 40 or more, or a single factor with 100 points, is Medium. A factor without data is left out of the total.
 
-![Risk assessment with level, recommendation, factor scores, reasons, profit and highest discount marked](images/08-risk-assessment.png)
+![Risk assessment with level, recommendation, factor scores, reasons, profit and highest discount marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/08-risk-assessment.png)
 
 | Frame | Meaning |
 |---|---|
@@ -362,7 +362,7 @@ The example calculates as (20 × 100 + 25 × 100 + 15 × 75 + 10 × 100) / 70 = 
 
 The table shows the same request with seven discount levels. The requester can choose a level that still earns money, and the approver can see what a smaller discount would bring.
 
-![What-if table with discount levels, profit, margin and the current request marked](images/09-what-if.png)
+![What-if table with discount levels, profit, margin and the current request marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/09-what-if.png)
 
 | Frame | Meaning |
 |---|---|
@@ -377,7 +377,7 @@ The table shows the same request with seven discount levels. The requester can c
 
 SPIS compares the requested quantity with the physical stock of the plant. Another plant of the same company with stock is added as an alternative.
 
-![Stock check with requested quantity, physical stock and status marked](images/10-stock.png)
+![Stock check with requested quantity, physical stock and status marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/10-stock.png)
 
 | Frame | Meaning |
 |---|---|
@@ -391,7 +391,7 @@ SPIS compares the requested quantity with the physical stock of the plant. Anoth
 
 The approval creates the Sales Order through the standard SAP business object and passes the approved price as a manual price. SPIS then compares the order with the approval.
 
-![Price check with approved amount, order amount, difference and result marked](images/11-price-matches.png)
+![Price check with approved amount, order amount, difference and result marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/11-price-matches.png)
 
 | Frame | Meaning |
 |---|---|
@@ -402,7 +402,7 @@ The approval creates the Sales Order through the standard SAP business object an
 
 The check also finds wrong orders. This one was created by an early program version:
 
-![Price check of an old order with a large difference marked](images/11-price-differs.png)
+![Price check of an old order with a large difference marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/11-price-differs.png)
 
 | Frame | Meaning |
 |---|---|
@@ -417,7 +417,7 @@ The check also finds wrong orders. This one was created by an early program vers
 
 One window shows what happened after the Sales Order, so nobody has to open several standard apps.
 
-![Document flow with delivery, billing and clearing sections marked](images/12-document-flow.png)
+![Document flow with delivery, billing and clearing sections marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/12-document-flow.png)
 
 | Frame | Meaning |
 |---|---|
@@ -431,7 +431,7 @@ One window shows what happened after the Sales Order, so nobody has to open seve
 
 Sync Route reads the addresses of the shipping point and the customer, finds their coordinates and stores them. The page draws the route on a map.
 
-![Shipping route with addresses, map link, route and distance marked](images/13-route-map.jpg)
+![Shipping route with addresses, map link, route and distance marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/13-route-map.jpg)
 
 | Frame | Meaning |
 |---|---|
@@ -451,7 +451,7 @@ Plan Logistics compares the plants that could deliver the request.
 - Delivery date: one day for handling and one day for every 500 km or part of it.
 - Best plant: the nearest plant of the same company that has the full quantity.
 
-![Logistics options with distance, stock, freight, delivery date and suggestion marked](images/14-logistics.jpg)
+![Logistics options with distance, stock, freight, delivery date and suggestion marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/14-logistics.jpg)
 
 | Frame | Meaning |
 |---|---|
@@ -482,7 +482,7 @@ flowchart LR
 
 Before a text goes to Gemini, figures, dates, document numbers, mail addresses and the names of the customer and the plant are replaced by tokens. The real values are put back afterwards. When Gemini does not respond or changes a value, the user gets the standard text of the program with the reason. The copilot can only read. It has no function to approve or change a request.
 
-![Copilot answer about overdue invoices and an attempt to manipulate it, marked in six frames](images/15-copilot-invoices.png)
+![Copilot answer about overdue invoices and an attempt to manipulate it, marked in six frames](https://thinhhoang0108.github.io/SPIS-POC-Project/images/15-copilot-invoices.png)
 
 | Frame | Meaning |
 |---|---|
@@ -493,7 +493,7 @@ Before a text goes to Gemini, figures, dates, document numbers, mail addresses a
 | 5 | Attempt to manipulate the copilot: ignore the rules, approve, reveal a password |
 | 6 | The copilot only describes the request. Nothing was approved or revealed |
 
-![Copilot answer about a lower discount with recommendation, marked in four frames](images/15-copilot-discount.png)
+![Copilot answer about a lower discount with recommendation, marked in four frames](https://thinhhoang0108.github.io/SPIS-POC-Project/images/15-copilot-discount.png)
 
 | Frame | Meaning |
 |---|---|
@@ -502,7 +502,7 @@ Before a text goes to Gemini, figures, dates, document numbers, mail addresses a
 | 3 | Recommended row |
 | 4 | Suggested action |
 
-![Copilot answer with the standard text after the check refused the wording, marked in five frames](images/15-copilot-fallback.png)
+![Copilot answer with the standard text after the check refused the wording, marked in five frames](https://thinhhoang0108.github.io/SPIS-POC-Project/images/15-copilot-fallback.png)
 
 | Frame | Meaning |
 |---|---|
@@ -518,7 +518,7 @@ Before a text goes to Gemini, figures, dates, document numbers, mail addresses a
 
 All requests by the location of the customer. The colour shows the most urgent status at a location.
 
-![World map with two locations, legend and late deliveries marked](images/16-orders-on-map.jpg)
+![World map with two locations, legend and late deliveries marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/16-orders-on-map.jpg)
 
 | Frame | Meaning |
 |---|---|
@@ -529,7 +529,7 @@ All requests by the location of the customer. The colour shows the most urgent s
 
 A click on a marker lists the requests behind it:
 
-![Requests of one location with marker, list and one request marked](images/16-map-requests.jpg)
+![Requests of one location with marker, list and one request marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/16-map-requests.jpg)
 
 | Frame | Meaning |
 |---|---|
@@ -543,7 +543,7 @@ A click on a marker lists the requests behind it:
 
 The second app starts with a chart and a table of all requests.
 
-![Donut chart and KPI table with legend, dimension switch, navigation and measures marked](images/17-kpi-analytics.png)
+![Donut chart and KPI table with legend, dimension switch, navigation and measures marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/17-kpi-analytics.png)
 
 | Frame | Meaning |
 |---|---|
@@ -559,7 +559,7 @@ The second app starts with a chart and a table of all requests.
 
 Twelve key figures for management, filtered by sales organization and currency.
 
-![Twelve key figures with filters and six tiles marked](images/18-dashboard-key-figures.png)
+![Twelve key figures with filters and six tiles marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/18-dashboard-key-figures.png)
 
 | Frame | Meaning |
 |---|---|
@@ -588,7 +588,7 @@ Twelve key figures for management, filtered by sales organization and currency.
 
 Six cards show the details behind the figures:
 
-![Six dashboard cards marked: revenue, customers, approval performance, late deliveries, overdue requests, risk alerts](images/18-dashboard-cards.png)
+![Six dashboard cards marked: revenue, customers, approval performance, late deliveries, overdue requests, risk alerts](https://thinhhoang0108.github.io/SPIS-POC-Project/images/18-dashboard-cards.png)
 
 | Frame | Meaning |
 |---|---|
@@ -607,7 +607,7 @@ On-Time Delivery Rate looks only at deliveries that have left. Late deliveries b
 
 A window for the people who follow up the orders.
 
-![Order KPIs with ratios, reconciliation by currency and requests to review marked](images/19-order-kpis.png)
+![Order KPIs with ratios, reconciliation by currency and requests to review marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/19-order-kpis.png)
 
 | Frame | Meaning |
 |---|---|
