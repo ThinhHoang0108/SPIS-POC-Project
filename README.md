@@ -1,6 +1,6 @@
 # SPIS: Discount Approval and Order Control on SAP S/4HANA Cloud
 
-SPIS (Smart Procurement Intelligence Suite) is a personal proeject on SAP S/4HANA Cloud Public Edition. A sales employee requests a discount for a customer, the system decides whether an approver is needed, and the approved request becomes a Sales Order with the approved price. Around this process SPIS shows risk, profit, stock, delivery options, deadlines and management figures, and it answers questions about a request in a chat window.
+SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA Cloud Public Edition. A sales employee requests a discount for a customer, the system decides whether an approver is needed, and the approved request becomes a Sales Order with the approved price. Around this process SPIS shows risk, profit, stock, delivery options, deadlines and management figures, and it answers questions about a request in a chat window.
 
 **Author:** Hoàng Xuân Thịnh<br>
 **Status:** running on a development tenant with SAP demo data, described and tested as of 26 December 2026
