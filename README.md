@@ -251,14 +251,28 @@ The approver receives a mail with the main figures and two buttons.
 
 Mails also go out for approvals, rejections, returns, reminders, escalations and overdue requests. A mail that could not be sent appears as an exception and can be sent again with Retry Notification.
 
-![Approval mail with request, discount against limit, buttons and security note marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-approval.png)
+The pictures show a mail as it arrived in the Gmail inbox of the approver. It is the mail for an overdue request, with the same buttons as the first approval mail:
+
+![Received mail in Gmail with subject, sender, arrival time, overdue notice and discount marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-inbox.png)
 
 | Frame | Meaning |
 |---|---|
-| 1 | Request that needs a decision |
-| 2 | Requested discount against the limit |
-| 3 | Buttons for the decision |
-| 4 | Note that sign-in and confirmation are required |
+| 1 | Subject with the number of the request. "Hộp thư đến" means Inbox |
+| 2 | Sender SPIS Approvals, delivered through the mail service Mailjet |
+| 3 | Arrival on 20 December 2026 at 18:23, Vietnam time |
+| 4 | Reason of the mail: waiting time against the limit of 48 hours |
+| 5 | Requested discount against the approval limit |
+
+The lower part of the same mail:
+
+![Lower part of the mail with the buttons and the security note marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-buttons.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Buttons for the decision |
+| 2 | Note that sign-in and confirmation are required |
+
+The button opens the confirmation page:
 
 ![Confirmation page with current values, mandatory reason and confirm button marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/05-mail-confirm-page.png)
 
@@ -268,9 +282,9 @@ Mails also go out for approvals, rejections, returns, reminders, escalations and
 | 2 | Reason, mandatory for a rejection |
 | 3 | Only this button changes the request |
 
-Both pictures were rendered from the HTML templates of the program with the data of a pending request. The links are inactive and the name of the requester is hidden. The item amount in the mail comes from an old test request of an early program version.
+The mail pictures are screenshots of the received mail; only the name and the user ID of the requester are hidden. The confirmation page was rendered from the HTML template of the program with the data of the same request. The item amount in the mail comes from an old test request of an early program version.
 
-**Test:** all 39 mails in the outbox have the status Sent. Incomplete, malformed and random links were refused on the live system. One input check failed and is listed under [Known issues](#known-issues-and-limits). Delivery to the mailbox and a complete decision through the link are not covered by the documented tests.
+**Test:** all 39 mails in the outbox have the status Sent. Incomplete, malformed and random links were refused on the live system. One input check failed and is listed under [Known issues](#known-issues-and-limits). The mail above was found in the mailbox on 26 December. A complete decision through the link is not covered by the documented tests.
 
 ### 6. Versions
 
@@ -664,7 +678,7 @@ The live run did not repeat Submit, Approve, Reject, Return, Resubmit, reminders
 - The demo data have no product with stock in two plants of one company (2 cases).
 - The test classes could not be started on the SAP system with the tool in use (2 cases).
 - A second user with restricted access was not available (1 case).
-- One case each: scheduled job, arrival of a mail in the mailbox, waiting through every reminder level, forced errors for four exception types, copilot while a request is being edited, comparison of two key figures with a standard SAP app (6 cases).
+- One case each: scheduled job, arrival of a mail in the mailbox (seen later, on 26 December), waiting through every reminder level, forced errors for four exception types, copilot while a request is being edited, comparison of two key figures with a standard SAP app (6 cases).
 - Two cases were covered later: Reject on 20 December, the deployed apps on 26 December.
 
 </details>
@@ -702,7 +716,7 @@ Limits of the proof of concept:
 
 ## About the screenshots
 
-- The screenshots show the live system on 26 December 2026. The screens use UTC, so some of them carry the date 25 December. The two mail pictures in section 5 were rendered from templates, as noted there.
+- The screenshots show the live system on 26 December 2026. The screens use UTC, so some of them carry the date 25 December. In section 5 the mail is a screenshot from Gmail, and the confirmation page was rendered from its template.
 - Red frames and numbers were added afterwards. Grey boxes with the word "hidden" cover user IDs and names.
 - Customers, products and plants are SAP demo master data.
 - The SAP user works with the European number format: 340.000 JPY means 340,000 JPY, and 20,00 means 20 %.
