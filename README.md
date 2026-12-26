@@ -20,6 +20,7 @@ This repository holds documentation and screenshots only. Source code, technical
 
 ## Contents
 
+- [The three main pages](#the-three-main-pages)
 - [How a request runs](#how-a-request-runs)
 - [Architecture](#architecture)
 - [Function overview](#function-overview)
@@ -29,6 +30,28 @@ This repository holds documentation and screenshots only. Source code, technical
 - [Known issues and limits](#known-issues-and-limits)
 - [Tools](#tools)
 - [About the screenshots](#about-the-screenshots)
+
+## The three main pages
+
+Each picture shows one complete page from top to bottom. The single functions are explained in [Functions in detail](#functions-in-detail).
+
+### Request list page
+
+The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. A click on a row opens the request. Details: [Request list](#1-request-list).
+
+![Complete request list page with filters, actions and all 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-list.png)
+
+### KPI Analytics page
+
+The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, the order KPIs and the list. Details: [KPI Analytics](#17-kpi-analytics).
+
+![Complete KPI Analytics page with the status chart and the table of 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-kpi.png)
+
+### Management Dashboard page
+
+Twelve key figures, revenue per month, top customers, approval performance, late deliveries, overdue requests and risk alerts on one page, here for all sales organizations in USD. Details: [Management Dashboard](#18-management-dashboard).
+
+![Complete Management Dashboard with twelve key figures and six cards](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-dashboard.png)
 
 ## How a request runs
 
@@ -144,7 +167,7 @@ Main design decisions:
 
 ## Functions in detail
 
-Each red frame in a screenshot has a number. The table below the picture explains it.
+Each red frame in the screenshots below has a number. The table below the picture explains it.
 
 ### 1. Request list
 
@@ -717,7 +740,8 @@ Limits of the proof of concept:
 ## About the screenshots
 
 - The screenshots show the live system on 26 December 2026. The screens use UTC, so some of them carry the date 25 December. In section 5 the mail is a screenshot from Gmail, and the confirmation page was rendered from its template.
-- Red frames and numbers were added afterwards. Grey boxes with the word "hidden" cover user IDs and names.
+- The three main pages are shown without frames. Only the bar with the system name was cut off at the top.
+- Red frames and numbers in the other screenshots were added afterwards. Grey boxes with the word "hidden" cover user IDs and names.
 - Customers, products and plants are SAP demo master data.
 - The SAP user works with the European number format: 340.000 JPY means 340,000 JPY, and 20,00 means 20 %.
 - The Summarize button in the page header is part of the SAP standard, not of SPIS.
