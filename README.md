@@ -29,7 +29,6 @@ This repository holds documentation and screenshots only. Source code, technical
 - [Test results](#test-results)
 - [Known issues and limits](#known-issues-and-limits)
 - [Tools](#tools)
-- [About the screenshots](#about-the-screenshots)
 
 ## The four main pages
 
@@ -743,12 +742,3 @@ Limits of the proof of concept:
 | Leaflet and OpenStreetMap | Maps and geocoding |
 | Claude Code | AI assistant for development, tests and documentation |
 
-## About the screenshots
-
-- The screenshots show the live system on 26 December 2026. The screens use UTC, so some of them carry the date 25 December. In section 5 the mail is a screenshot from Gmail, and the confirmation page was rendered from its template.
-- The four main pages are shown without frames. Only the bar with the system name was cut off at the top.
-- Red frames and numbers in the other screenshots were added afterwards. Grey boxes with the word "hidden" cover user IDs and names.
-- Customers, products and plants are SAP demo master data.
-- The SAP user works with the European number format: 340.000 JPY means 340,000 JPY, and 20,00 means 20 %.
-- The Summarize button in the page header is part of the SAP standard, not of SPIS.
-- Map data © OpenStreetMap contributors.
