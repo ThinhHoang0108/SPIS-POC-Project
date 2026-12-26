@@ -251,7 +251,7 @@ The approver receives a mail with the main figures and two buttons.
 
 Mails also go out for approvals, rejections, returns, reminders, escalations and overdue requests. A mail that could not be sent appears as an exception and can be sent again with Retry Notification.
 
-<img src="images/05-approval-mail.png" width="560" alt="Approval mail with request, discount against limit, buttons and security note marked">
+![Approval mail with request, discount against limit, buttons and security note marked](images/05-mail-approval.png)
 
 | Frame | Meaning |
 |---|---|
@@ -260,7 +260,7 @@ Mails also go out for approvals, rejections, returns, reminders, escalations and
 | 3 | Buttons for the decision |
 | 4 | Note that sign-in and confirmation are required |
 
-<img src="images/05-mail-confirmation.png" width="480" alt="Confirmation page with current values, mandatory reason and confirm button marked">
+![Confirmation page with current values, mandatory reason and confirm button marked](images/05-mail-confirm-page.png)
 
 | Frame | Meaning |
 |---|---|
