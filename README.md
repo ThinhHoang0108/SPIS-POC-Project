@@ -20,7 +20,7 @@ This repository holds documentation and screenshots only. Source code, technical
 
 ## Contents
 
-- [The three main pages](#the-three-main-pages)
+- [The four main pages](#the-four-main-pages)
 - [How a request runs](#how-a-request-runs)
 - [Architecture](#architecture)
 - [Function overview](#function-overview)
@@ -31,7 +31,7 @@ This repository holds documentation and screenshots only. Source code, technical
 - [Tools](#tools)
 - [About the screenshots](#about-the-screenshots)
 
-## The three main pages
+## The four main pages
 
 Each picture shows one complete page from top to bottom. The single functions are explained in [Functions in detail](#functions-in-detail).
 
@@ -40,6 +40,12 @@ Each picture shows one complete page from top to bottom. The single functions ar
 The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. A click on a row opens the request. Details: [Request list](#1-request-list).
 
 ![Complete request list page with filters, actions and all 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-list.png)
+
+### Request detail page
+
+Everything about one request on a single page with 19 sections: discount and limit, deadline, exceptions, items, stock, approval history, versions, risk, profit, what-if table, logistics, shipping route, price check and the documents that follow the order. This request was rejected at 30 % discount, revised to 15 % and approved automatically. The logistics, delivery and billing sections are empty because these steps have not been run for this order. Details: functions [3](#3-order-items) to [14](#14-logistics-options).
+
+![Complete detail page of an approved request with all 19 sections](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-detail.jpg)
 
 ### KPI Analytics page
 
@@ -740,7 +746,7 @@ Limits of the proof of concept:
 ## About the screenshots
 
 - The screenshots show the live system on 26 December 2026. The screens use UTC, so some of them carry the date 25 December. In section 5 the mail is a screenshot from Gmail, and the confirmation page was rendered from its template.
-- The three main pages are shown without frames. Only the bar with the system name was cut off at the top.
+- The four main pages are shown without frames. Only the bar with the system name was cut off at the top.
 - Red frames and numbers in the other screenshots were added afterwards. Grey boxes with the word "hidden" cover user IDs and names.
 - Customers, products and plants are SAP demo master data.
 - The SAP user works with the European number format: 340.000 JPY means 340,000 JPY, and 20,00 means 20 %.
