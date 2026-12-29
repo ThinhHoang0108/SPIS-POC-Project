@@ -3,7 +3,7 @@
 SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA Cloud Public Edition. A sales employee requests a discount for a customer, the system decides whether an approver is needed, and the approved request becomes a Sales Order with the approved price. Around this process SPIS shows risk, profit, stock, delivery options, deadlines and management figures, and it answers questions about a request in a chat window.
 
 **Author:** Hoàng Xuân Thịnh<br>
-**Status:** running on a development tenant with SAP demo data, described and tested as of 26 December 2026
+**Status:** running on a development tenant with SAP demo data, described and tested as of 29 December 2026
 
 | Area | What is used |
 |---|---|
@@ -12,11 +12,13 @@ SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA
 | User interface | Two SAP Fiori elements apps with SAPUI5 extensions, one custom dashboard page |
 | Integration | Standard Sales Order business object, background processing, HTTP service, mail service, Google Gemini, OpenStreetMap |
 | Size | 53 CDS views, 19 ABAP classes, 14 tables, 12 access controls, 2 Fiori apps |
-| Tests | 90 manual test cases: 74 passed, 16 not run. 21 checks on the live system: 18 passed, 3 open issues |
+| Tests | 90 manual test cases: 74 passed, 16 not run. 31 checks on the live system on 26 and 29 December: 1 open issue |
 
 This repository holds documentation and screenshots only. Source code, technical object names, system addresses, user IDs and mail addresses are left out on purpose.
 
-**Short on time?** Start with [Risk assessment and profit](#8-risk-assessment-and-profit), [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail), [Copilot](#15-copilot) and [Management Dashboard](#18-management-dashboard).
+**New in version 28.12.2026:** [Work tabs](#21-work-tabs), [Review Deal](#22-review-deal), [Discount Control](#23-discount-control), [Order Tracker](#24-order-tracker) and [Approval Record](#25-approval-record).
+
+**Short on time?** Start with [Review Deal](#22-review-deal), [Discount Control](#23-discount-control), [Risk assessment and profit](#8-risk-assessment-and-profit), [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail), [Copilot](#15-copilot) and [Management Dashboard](#18-management-dashboard).
 
 ## Contents
 
@@ -36,7 +38,7 @@ Each picture shows one complete page from top to bottom. The single functions ar
 
 ### Request list page
 
-The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. A click on a row opens the request. Details: [Request list](#1-request-list).
+The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. The tabs above the table count the requests that need work. A click on a row opens the request. Details: [Request list](#1-request-list).
 
 ![Complete request list page with filters, actions and all 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-list.png)
 
@@ -48,7 +50,7 @@ Everything about one request on a single page with 19 sections: discount and lim
 
 ### KPI Analytics page
 
-The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, the order KPIs and the list. Details: [KPI Analytics](#17-kpi-analytics).
+The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, Discount Control, the order KPIs and the list. Details: [KPI Analytics](#17-kpi-analytics).
 
 ![Complete KPI Analytics page with the status chart and the table of 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-kpi.png)
 
@@ -150,9 +152,14 @@ Main design decisions:
 | 15 | [Copilot](#15-copilot) | Answers in English and Vietnamese with figures from SAP | Live |
 | 16 | [Orders on Map](#16-orders-on-map) | All requests by location, late deliveries by region | Live |
 | 17 | [KPI Analytics](#17-kpi-analytics) | Chart and table of all requests | Live |
-| 18 | [Management Dashboard](#18-management-dashboard) | 12 key figures, revenue, top customers and alerts | Live, one open issue |
+| 18 | [Management Dashboard](#18-management-dashboard) | 12 key figures, revenue, top customers and alerts | Live |
 | 19 | [Order KPIs](#19-order-kpis) | Conversion, price differences and requests to review | Live |
-| 20 | Optimize Order | Suggests a discount and a plant for a chosen goal | Built, does not open on the live system, see [Known issues](#known-issues-and-limits) |
+| 20 | [Optimize Order](#20-optimize-order) | Compares plants and discounts for a chosen goal | Live, no example with a recommendation in the demo data |
+| 21 | [Work tabs](#21-work-tabs) | Requests that need work, counted when the list opens | Live |
+| 22 | [Review Deal](#22-review-deal) | Five checks before a decision and a suggested discount | Live |
+| 23 | [Discount Control](#23-discount-control) | Discounts that nobody checked, possible order splitting, test of another limit | Live |
+| 24 | [Order Tracker](#24-order-tracker) | The step where each approved order waits, and what to do next | Live for the first two steps |
+| 25 | [Approval Record](#25-approval-record) | The complete history of a request to print or save as PDF | Live |
 
 ## Technical topics
 
@@ -167,8 +174,10 @@ Main design decisions:
 | Outbound HTTP calls with JSON | Mail service, geocoding and Gemini (5, 13, 15) |
 | CDS view entities with unions, calculations and time functions | Exceptions, deadlines, what-if and KPIs (7, 9, 17 to 19) |
 | CDS access control | Users see the sales organizations they are authorized for |
-| Extensions of SAP Fiori elements | Copilot, maps, version comparison and document flow (6, 12 to 16) |
-| Custom SAPUI5 page with charts | Management Dashboard (18) |
+| Extensions of SAP Fiori elements | Copilot, maps, version comparison, document flow, deal review, order tracker and approval record (6, 12 to 16, 20, 22, 24, 25) |
+| Selection variants as tabs with counts | Work tabs (21) |
+| Custom SAPUI5 pages with charts | Management Dashboard, Discount Control (18, 23) |
+| Print styles for A4 | Approval Record (25) |
 
 ## Functions in detail
 
@@ -183,7 +192,7 @@ The start page of the app. Sales employees and approvers see every request with 
 | Frame | Meaning |
 |---|---|
 | 1 | Search and filters for approval ID, customer, status and editing status |
-| 2 | Approve and Reject for a selected request. **More** contains Refresh Sales Order, Remind Approver and Run SLA Check. **Go To** opens KPI Analytics and Orders on Map |
+| 2 | Approve and Reject for a selected request. **More** contains Refresh Sales Order, Remind Approver and Run SLA Check. **Go To** opens KPI Analytics, Order Tracker and Orders on Map |
 | 3 | Sales Order created from the request |
 | 4 | Status of the request |
 | 5 | Overdue flag for requests that have waited 48 hours or longer |
@@ -592,7 +601,7 @@ The second app starts with a chart and a table of all requests.
 | 1 | Requests by status |
 | 2 | Legend |
 | 3 | View By changes the dimension of the chart |
-| 4 | Navigation to the dashboard, the order KPIs and the list of requests |
+| 4 | Navigation to the dashboard, Discount Control, the order KPIs and the list of requests |
 | 5 | Number of requests, net amount and discount amount |
 
 **Test:** the chart shows 23 approved, 7 canceled, 2 draft and 2 pending requests, together the 34 requests of the list.
@@ -643,7 +652,7 @@ Six cards show the details behind the figures:
 
 On-Time Delivery Rate looks only at deliveries that have left. Late deliveries by region also count deliveries whose planned date has passed without goods issue, so the two rates do not add up to 100 %.
 
-**Test:** nine key figures were recalculated from the 34 requests for USD and JPY with the same result. The lead time was checked against the totals of the service. On-Time Delivery Rate and Customer Credit Exposure have not been compared with a standard SAP app. The month labels of the revenue chart have an open issue, see [Known issues](#known-issues-and-limits).
+**Test:** nine key figures were recalculated from the 34 requests for USD and JPY with the same result. The lead time was checked against the totals of the service. On-Time Delivery Rate and Customer Credit Exposure have not been compared with a standard SAP app. The month labels of the revenue chart were wrong in some time zones. This was fixed and tested again on 29 December.
 
 ### 19. Order KPIs
 
@@ -661,17 +670,122 @@ A window for the people who follow up the orders.
 
 **Test:** all ratios, both currency rows and the review list were recalculated with the same result.
 
+### 20. Optimize Order
+
+Which plant and which discount fit a goal best? The window compares the requested discount, no discount and the approval limit for every plant of the logistics plan. The goals are balanced, highest profit, fastest delivery and lowest cost. It only calculates and does not change the request.
+
+![Optimize Order with goal, stock split, warning and compared options marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/20-optimize-order.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Goal for the ranking |
+| 2 | Which plant can deliver from physical stock, and how much is still missing |
+| 3 | No option is recommended, because every option makes a loss or has too little stock |
+| 4 | Net amount, cost, profit, margin, delivery days and shortage of each option |
+
+**Test:** profit and margin of all six options were recalculated with the same result. The demo data contain no request with a profitable option, so a recommendation has not been seen on the live system.
+
+### 21. Work tabs
+
+The list counts the open work before the user filters anything. Each tab is a saved selection on the same table.
+
+![Request list with the five tabs, empty Sales Order column and status marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/21-work-tabs.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | All requests, waiting for approval, overdue, high risk and approved without a Sales Order, each with its number |
+| 2 | The selected tab shows four requests without a Sales Order |
+| 3 | All four are approved, so their orders are missing |
+
+**Test:** the numbers and the rows of the tabs agree with the data of the service: 34, 2, 2, 2 and 4.
+
+### 22. Review Deal
+
+An approver usually sees one request and one percentage. Review Deal puts the request next to its limit, its cost and the earlier requests for the same products, and it suggests a lower discount when there is a reason for one.
+
+![Review Deal with result, five checks, price chart and compared requests marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/22-review-deal.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Result and suggested discount: 15 % instead of 25 % raises the profit from 30,000 to 70,000 JPY |
+| 2 | Five checks: approval limit, margin, usual discount, base price and related requests |
+| 3 | The way from the base amount to the profit |
+| 4 | The requests used for the comparison. A click opens one of them |
+
+| Check | Rule |
+|---|---|
+| Approval limit | Above the limit an approver has to decide. From 75 % of the limit on, the request is shown as close to it |
+| Margin | At least 10 % of the net amount |
+| Discount | Compared with the approved requests for the same products |
+| Base price | A difference of more than 20 % from the usual price per unit can be a typing error |
+| Related requests | Same customer and products within 7 days: a possible duplicate, or an order split into parts |
+
+The suggestion keeps the minimum margin and is not higher than any discount approved before. The rules are fixed, no language model is involved.
+
+**Test:** the amounts, both margins and the suggestion were recalculated with the same result.
+
+### 23. Discount Control
+
+A discount up to the limit is approved automatically, so nobody looks at it. This page shows how much money goes that way, which requests stay just below the limit, and what another limit would change.
+
+![Discount Control with key figures, limit simulator, two charts, customers and related requests marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/23-discount-control.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Key figures: discount rate, discount without a check, requests just below and above the limit, related requests |
+| 2 | Simulator: with a limit of 10 % instead of 20 %, ten requests need an approver instead of eight, and the discount without a check falls from 100,050 to 40,030 JPY |
+| 3 | The same comparison for limits from 0 % to 50 % |
+| 4 | How much of the limit the discounts use |
+| 5 | Customers with the highest discounts |
+| 6 | Requests of one customer for the same product, with at most 7 days between them |
+
+The simulator only calculates. The limit in the system stays as it is. A group of related requests is a hint to check, not a proof that an order was split.
+
+**Test:** discount rate, both simulated cases and the amounts were recalculated from the requests with the same result.
+
+### 24. Order Tracker
+
+After the approval the question is where the order is. The tracker puts every approved request into one of six steps and names the next action.
+
+![Order Tracker with the six steps, total amount, waiting days and next step marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/24-order-tracker.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Number of requests per step, from the missing Sales Order to the received payment. A click filters the table |
+| 2 | Net amount per currency and the request that waits the longest |
+| 3 | Days since the last finished step, for example since the Sales Order was created |
+| 4 | Next action. A click on the row opens the request |
+
+**Test:** 23 approved requests, 4 without a Sales Order and 19 to deliver, both totals recalculated with the same result. The demo orders have no delivery yet, so the four later steps were tested with test data only. Blocks and the requested delivery date are not shown yet, see [Known issues](#known-issues-and-limits).
+
+### 25. Approval Record
+
+One document with everything that led to a decision, for an audit or for the file of the customer. User IDs and the mail address are hidden in the picture.
+
+![Approval Record with request data, risk assessment, decisions, log and print button marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/25-approval-record.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Request, customer, amounts, limit, cost and profit |
+| 2 | Risk assessment with a reason for each factor |
+| 3 | Every version with its decision and the reason |
+| 4 | Log of all steps |
+| 5 | Print or save as PDF |
+
+**Test:** all sections are filled, and the printed record has two A4 pages.
+
 ## Test results
 
 | Test run | Cases | Passed | Failed, fixed and passed again | Open | Not run |
 |---|---|---|---|---|---|
 | Manual test cases, 19 to 21 December 2026 | 90 | 72 | 2 | 0 | 16 |
-| Live run on the deployed apps, 26 December 2026 | 21 | 18 | 0 | 3 | 0 |
+| Live run on the deployed apps, 26 December 2026 | 21 | 18 | 2 | 1 | 0 |
+| Live run of version 28.12.2026, 29 December 2026 | 10 | 10 | 0 | 0 | 0 |
 
-The live run did not repeat Submit, Approve, Reject, Return, Resubmit, reminders and the creation of Sales Orders, because these steps send mails and create documents in the SAP system. Their results come from the manual test cases.
+The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminders and the creation of Sales Orders, because these steps send mails and create documents in the SAP system. Their results come from the manual test cases.
 
 <details>
-<summary>All 21 checks of the live run</summary>
+<summary>All 21 checks of the live run on 26 December</summary>
 
 | No. | Check | Result |
 |---|---|---|
@@ -693,9 +807,27 @@ The live run did not repeat Submit, Approve, Reject, Return, Resubmit, reminders
 | 16 | Management Dashboard, USD and JPY | Passed |
 | 17 | Order KPIs | Passed |
 | 18 | Mail link: incomplete, malformed and random links | Passed: refused |
-| 19 | Mail link: one special invalid link | Failed, see known issue 3 |
-| 20 | Optimize Order opens | Failed, see known issue 1 |
-| 21 | Month labels with a browser in another time zone | Failed, see known issue 2 |
+| 19 | Mail link: one special invalid link | Failed, see known issue 1 |
+| 20 | Optimize Order opens | Failed, fixed and passed on 29 December |
+| 21 | Month labels with a browser in another time zone | Failed, fixed and passed on 29 December |
+
+</details>
+
+<details>
+<summary>All 10 checks of the live run on 29 December</summary>
+
+| No. | Check | Result |
+|---|---|---|
+| 1 | Work tabs: numbers and rows | Passed: 34, 2, 2, 2 and 4 |
+| 2 | Order Tracker: steps and totals | Passed: 4 + 19 = 23 requests, 3,800,685 JPY and 3,901.85 USD |
+| 3 | Order Tracker: a step filters the table, a row opens the request | Passed |
+| 4 | Review Deal: amounts, margins and suggestion | Passed: 15 %, 340,000 JPY, 20.59 % |
+| 5 | Discount Control: key figures | Passed: 1,400,315 of 5,201,000 JPY, 26.9 % |
+| 6 | Discount Control: limit of 10 % in the simulator | Passed: 10 requests, 97.1 %, 40,030 JPY |
+| 7 | Discount Control: tooltip of the chart, a row opens the request | Passed |
+| 8 | Approval Record: all sections and print layout | Passed: two A4 pages |
+| 9 | Optimize Order opens, six options recalculated | Passed |
+| 10 | Month labels with a browser in another time zone | Passed: 3,800,140 JPY in December 2026 |
 
 </details>
 
@@ -713,11 +845,12 @@ The live run did not repeat Submit, Approve, Reject, Return, Resubmit, reminders
 
 ## Known issues and limits
 
-Open issues found in the live run of 26 December 2026:
+Open issues:
 
-1. **Optimize Order does not open on the live system.** One file is missing in the deployed app. The function is built, but it is not shown as available here.
-2. **Month labels of the revenue chart can be one month early.** This happens when the time zone of the browser is ahead of the time zone of the SAP user. The amounts are correct. The dashboard pictures were taken with the browser in the time zone of the SAP user.
-3. **An input check of the mail link must be tightened.** The test changed no data. Details are left out until the issue is fixed.
+1. **An input check of the mail link must be tightened.** The test changed no data. Details are left out until the issue is fixed.
+2. **The Order Tracker does not check the order for blocks yet.** Delivery and billing blocks, credit status, missing data and the requested delivery date are not part of the service, so an order can be shown as ready for delivery although it is blocked.
+
+Fixed on 29 December 2026: Optimize Order did not open, and the month labels of the revenue chart could be one month early.
 
 Limits of the proof of concept:
 
