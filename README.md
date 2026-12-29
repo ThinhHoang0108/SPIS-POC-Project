@@ -12,7 +12,7 @@ SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA
 | User interface | Two SAP Fiori elements apps with SAPUI5 extensions, one custom dashboard page |
 | Integration | Standard Sales Order business object, background processing, HTTP service, mail service, Google Gemini, OpenStreetMap |
 | Size | 53 CDS views, 19 ABAP classes, 14 tables, 12 access controls, 2 Fiori apps |
-| Tests | 90 manual test cases: 74 passed, 16 not run. 31 checks on the live system on 26 and 29 December: 1 open issue |
+| Tests | 90 manual test cases: 74 passed, 16 not run. 32 checks on the live system on 26 and 29 December, no open issue |
 
 This repository holds documentation and screenshots only. Source code, technical object names, system addresses, user IDs and mail addresses are left out on purpose.
 
@@ -139,7 +139,7 @@ Main design decisions:
 | 2 | [Create a request](#2-create-a-request) | Draft with automatic calculation and validation | Live |
 | 3 | [Order items](#3-order-items) | Products, quantities and plants of a request | Live display, rules on 19 December |
 | 4 | [Approval decision](#4-approval-decision) | Automatic approval, Approve, Reject, Return for Correction, full history | Live dialogs, decisions on 19 and 20 December |
-| 5 | [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail) | Decision without searching for the request in the app | Live link checks, one open issue |
+| 5 | [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail) | Decision without searching for the request in the app | Live link checks |
 | 6 | [Versions](#6-versions) | Revision, resubmission and comparison of versions | Live display, actions on 20 December |
 | 7 | [Deadlines and exceptions](#7-deadlines-and-exceptions) | Waiting time, reminders and a list of problems with a recommended action | Live display, reminders on 20 December |
 | 8 | [Risk assessment and profit](#8-risk-assessment-and-profit) | Risk score with a reason for each factor, cost, profit and margin | Live |
@@ -321,7 +321,7 @@ The button opens the confirmation page:
 
 The mail pictures are screenshots of the received mail; only the name and the user ID of the requester are hidden. The confirmation page was rendered from the HTML template of the program with the data of the same request. The item amount in the mail comes from an old test request of an early program version.
 
-**Test:** all 39 mails in the outbox have the status Sent. Incomplete, malformed and random links were refused on the live system. One input check failed and is listed under [Known issues](#known-issues-and-limits). The mail above was found in the mailbox on 26 December. A complete decision through the link is not covered by the documented tests.
+**Test:** all 39 mails in the outbox have the status Sent. Incomplete, malformed and random links were refused on the live system. One input check that failed on 26 December was corrected and passed on 29 December. The mail above was found in the mailbox on 26 December. A complete decision through the link is not covered by the documented tests.
 
 ### 6. Versions
 
@@ -745,18 +745,19 @@ The simulator only calculates. The limit in the system stays as it is. A group o
 
 ### 24. Order Tracker
 
-After the approval the question is where the order is. The tracker puts every approved request into one of six steps and names the next action.
+After the approval the question is where the order is. The tracker puts every approved request into one of six steps and names the next action. For an order that is not delivered yet it reads the status of the Sales Order and shows the reason: rejected, missing data, credit check, delivery block or no confirmed quantity.
 
-![Order Tracker with the six steps, total amount, waiting days and next step marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/24-order-tracker.png)
+![Order Tracker with the six steps, total amount, requested delivery date, waiting days and next step marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/24-order-tracker.png)
 
 | Frame | Meaning |
 |---|---|
 | 1 | Number of requests per step, from the missing Sales Order to the received payment. A click filters the table |
 | 2 | Net amount per currency and the request that waits the longest |
-| 3 | Days since the last finished step, for example since the Sales Order was created |
-| 4 | Next action. A click on the row opens the request |
+| 3 | Delivery date requested by the customer |
+| 4 | Days since the last finished step, for example since the Sales Order was created |
+| 5 | Reason for the delay and next action. A click on the row opens the request |
 
-**Test:** 23 approved requests, 4 without a Sales Order and 19 to deliver, both totals recalculated with the same result. The demo orders have no delivery yet, so the four later steps were tested with test data only. Blocks and the requested delivery date are not shown yet, see [Known issues](#known-issues-and-limits).
+**Test:** 23 approved requests, 4 without a Sales Order and 19 to deliver, both totals recalculated with the same result. The demo orders have no delivery yet, so the four later steps were tested with test data only. The reasons of the 19 orders were compared with the status fields of the service: 10 have missing data, 5 have no confirmed quantity and 4 are ready for delivery. No demo order is rejected or blocked, so these reasons were tested with test data only.
 
 ### 25. Approval Record
 
@@ -779,8 +780,8 @@ One document with everything that led to a decision, for an audit or for the fil
 | Test run | Cases | Passed | Failed, fixed and passed again | Open | Not run |
 |---|---|---|---|---|---|
 | Manual test cases, 19 to 21 December 2026 | 90 | 72 | 2 | 0 | 16 |
-| Live run on the deployed apps, 26 December 2026 | 21 | 18 | 2 | 1 | 0 |
-| Live run of version 28.12.2026, 29 December 2026 | 10 | 10 | 0 | 0 | 0 |
+| Live run on the deployed apps, 26 December 2026 | 21 | 18 | 3 | 0 | 0 |
+| Live run of version 28.12.2026, 29 December 2026 | 11 | 11 | 0 | 0 | 0 |
 
 The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminders and the creation of Sales Orders, because these steps send mails and create documents in the SAP system. Their results come from the manual test cases.
 
@@ -807,14 +808,14 @@ The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminder
 | 16 | Management Dashboard, USD and JPY | Passed |
 | 17 | Order KPIs | Passed |
 | 18 | Mail link: incomplete, malformed and random links | Passed: refused |
-| 19 | Mail link: one special invalid link | Failed, see known issue 1 |
+| 19 | Mail link: one special invalid link | Failed, fixed and passed on 29 December |
 | 20 | Optimize Order opens | Failed, fixed and passed on 29 December |
 | 21 | Month labels with a browser in another time zone | Failed, fixed and passed on 29 December |
 
 </details>
 
 <details>
-<summary>All 10 checks of the live run on 29 December</summary>
+<summary>All 11 checks of the live run on 29 December</summary>
 
 | No. | Check | Result |
 |---|---|---|
@@ -828,6 +829,7 @@ The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminder
 | 8 | Approval Record: all sections and print layout | Passed: two A4 pages |
 | 9 | Optimize Order opens, six options recalculated | Passed |
 | 10 | Month labels with a browser in another time zone | Passed: 3,800,140 JPY in December 2026 |
+| 11 | Order Tracker: requested delivery date and reason of each order | Passed: 10 with missing data, 5 without confirmed quantity, 4 ready |
 
 </details>
 
@@ -845,12 +847,12 @@ The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminder
 
 ## Known issues and limits
 
-Open issues:
+There is no open issue from the live tests. Fixed on 29 December 2026:
 
-1. **An input check of the mail link must be tightened.** The test changed no data. Details are left out until the issue is fixed.
-2. **The Order Tracker does not check the order for blocks yet.** Delivery and billing blocks, credit status, missing data and the requested delivery date are not part of the service, so an order can be shown as ready for delivery although it is blocked.
-
-Fixed on 29 December 2026: Optimize Order did not open, and the month labels of the revenue chart could be one month early.
+- Optimize Order did not open.
+- The month labels of the revenue chart could be one month early.
+- One input check of the mail link was not strict enough.
+- The Order Tracker did not read the status of the Sales Order, so it could show a blocked or incomplete order as ready for delivery.
 
 Limits of the proof of concept:
 
