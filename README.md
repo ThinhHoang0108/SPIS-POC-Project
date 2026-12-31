@@ -36,25 +36,25 @@ This repository holds documentation and screenshots only. Source code, technical
 
 ## The four main pages
 
-Each picture shows one complete page from top to bottom. The single functions are explained in [Functions in detail](#functions-in-detail).
+Each picture shows one complete page of version 31.12.2026 from top to bottom. On the first three pages the menu with the new functions is open. The single functions are explained in [Functions in detail](#functions-in-detail).
 
 ### Request list page
 
-The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. The tabs above the table count the requests that need work. A click on a row opens the request. Details: [Request list](#1-request-list).
+The start page with all 34 requests: customer, Sales Order, sales organization, status and overdue flag. The tabs above the table count the requests that need work. A click on a row opens the request. **Go To** opens KPI Analytics, [Order Tracker](#24-order-tracker), [Stock Allocation](#26-stock-allocation) and [Orders on Map](#16-orders-on-map). Details: [Request list](#1-request-list).
 
-![Complete request list page with filters, actions and all 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-list.png)
+![Complete request list page with filters, the open menu Go To and all 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-list.png)
 
 ### Request detail page
 
-Everything about one request on a single page with 19 sections: discount and limit, deadline, exceptions, items, stock, approval history, versions, risk, profit, what-if table, logistics, shipping route, price check and the documents that follow the order. This request was rejected at 30 % discount, revised to 15 % and approved automatically. The logistics, delivery and billing sections are empty because these steps have not been run for this order. Details: functions [3](#3-order-items) to [14](#14-logistics-options).
+Everything about one request on a single page with 19 sections: discount and limit, deadline, exceptions, items, stock, approval history, versions, risk, profit, what-if table, logistics, shipping route, price check and the documents that follow the order. This request was rejected at 30 % discount, revised to 15 % and approved automatically. The logistics, delivery and billing sections are empty because these steps have not been run for this order. The menu **More** contains [Negotiate Price](#27-negotiate-price), [Approval Record](#25-approval-record) and other actions. Details: functions [3](#3-order-items) to [14](#14-logistics-options).
 
-![Complete detail page of an approved request with all 19 sections](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-detail.jpg)
+![Complete detail page of an approved request with the open menu More and all 19 sections](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-detail.jpg)
 
 ### KPI Analytics page
 
-The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, the list, and a menu with four analyses: Discount Control, Margin Stress Test, Process Insights and the order KPIs. Details: [KPI Analytics](#17-kpi-analytics).
+The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, the list, and the menu **Analyses** with [Discount Control](#23-discount-control), [Margin Stress Test](#28-margin-stress-test), [Process Insights](#29-process-insights) and the order KPIs. Details: [KPI Analytics](#17-kpi-analytics).
 
-![Complete KPI Analytics page with the status chart and the table of 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-kpi.png)
+![Complete KPI Analytics page with the status chart, the open menu Analyses and the table of 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-kpi.png)
 
 ### Management Dashboard page
 
