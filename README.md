@@ -1,24 +1,26 @@
 # SPIS: Discount Approval and Order Control on SAP S/4HANA Cloud
 
-SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA Cloud Public Edition. A sales employee requests a discount for a customer, the system decides whether an approver is needed, and the approved request becomes a Sales Order with the approved price. Around this process SPIS shows risk, profit, stock, delivery options, deadlines and management figures, and it answers questions about a request in a chat window.
+SPIS (Smart Procurement Intelligence Suite) is a personal project on SAP S/4HANA Cloud Public Edition. A sales employee requests a discount for a customer, the system decides whether an approver is needed, and the approved request becomes a Sales Order with the approved price. Around this process SPIS shows risk, profit, stock, delivery options, deadlines and management figures. It shows the effect of a lower price, a higher cost or scarce stock before someone decides, and it answers questions about a request in a chat window.
 
 **Author:** Hoàng Xuân Thịnh<br>
-**Status:** running on a development tenant with SAP demo data, described and tested as of 29 December 2026
+**Status:** running on a development tenant with SAP demo data, described and tested as of 31 December 2026
 
 | Area | What is used |
 |---|---|
 | Platform | SAP S/4HANA Cloud Public Edition, ABAP Cloud |
 | Backend | RAP managed business object with draft, CDS view entities, access control, OData V4 service |
-| User interface | Two SAP Fiori elements apps with SAPUI5 extensions, one custom dashboard page |
+| User interface | Two SAP Fiori elements apps with SAPUI5 extensions, five custom pages |
 | Integration | Standard Sales Order business object, background processing, HTTP service, mail service, Google Gemini, OpenStreetMap |
 | Size | 53 CDS views, 19 ABAP classes, 14 tables, 12 access controls, 2 Fiori apps |
-| Tests | 90 manual test cases: 74 passed, 16 not run. 32 checks on the live system on 26 and 29 December, no open issue |
+| Tests | 90 manual test cases: 74 passed, 16 not run. 45 checks on the live system on 26, 29 and 31 December, no open issue |
 
 This repository holds documentation and screenshots only. Source code, technical object names, system addresses, user IDs and mail addresses are left out on purpose.
 
-**New in version 28.12.2026:** [Work tabs](#21-work-tabs), [Review Deal](#22-review-deal), [Discount Control](#23-discount-control), [Order Tracker](#24-order-tracker) and [Approval Record](#25-approval-record).
+**New in version 31.12.2026:** [Stock Allocation](#26-stock-allocation), [Negotiate Price](#27-negotiate-price), [Margin Stress Test](#28-margin-stress-test) and [Process Insights](#29-process-insights).
 
-**Short on time?** Start with [Review Deal](#22-review-deal), [Discount Control](#23-discount-control), [Risk assessment and profit](#8-risk-assessment-and-profit), [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail), [Copilot](#15-copilot) and [Management Dashboard](#18-management-dashboard).
+**Added in version 28.12.2026:** [Work tabs](#21-work-tabs), [Review Deal](#22-review-deal), [Discount Control](#23-discount-control), [Order Tracker](#24-order-tracker) and [Approval Record](#25-approval-record).
+
+**Short on time?** Start with [Process Insights](#29-process-insights), [Margin Stress Test](#28-margin-stress-test), [Stock Allocation](#26-stock-allocation), [Review Deal](#22-review-deal), [Approve or reject from e-mail](#5-approve-or-reject-from-e-mail), [Copilot](#15-copilot) and [Management Dashboard](#18-management-dashboard).
 
 ## Contents
 
@@ -50,7 +52,7 @@ Everything about one request on a single page with 19 sections: discount and lim
 
 ### KPI Analytics page
 
-The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, Discount Control, the order KPIs and the list. Details: [KPI Analytics](#17-kpi-analytics).
+The share of each status as a chart, and below it the number of requests, net amount and discount amount of every request. The buttons above the table open the dashboard, the list, and a menu with four analyses: Discount Control, Margin Stress Test, Process Insights and the order KPIs. Details: [KPI Analytics](#17-kpi-analytics).
 
 ![Complete KPI Analytics page with the status chart and the table of 34 requests](https://thinhhoang0108.github.io/SPIS-POC-Project/images/00-overview-kpi.png)
 
@@ -130,6 +132,7 @@ Main design decisions:
 - A mail is written to an outbox table together with the decision and sent by a background process afterwards. A mail error does not stop an approval.
 - The language model only words texts. ABAP reads and calculates every figure, and it checks the wording before the user sees it.
 - Amounts in different currencies are never added.
+- Simulations calculate in the browser with the data of the service and save nothing. A new price still has to be requested and approved as usual.
 
 ## Function overview
 
@@ -160,6 +163,10 @@ Main design decisions:
 | 23 | [Discount Control](#23-discount-control) | Discounts that nobody checked, possible order splitting, test of another limit | Live |
 | 24 | [Order Tracker](#24-order-tracker) | The step where each approved order waits, and what to do next | Live for the first two steps |
 | 25 | [Approval Record](#25-approval-record) | The complete history of a request to print or save as PDF | Live |
+| 26 | [Stock Allocation](#26-stock-allocation) | Which order gets the stock when there is not enough for all | Live |
+| 27 | [Negotiate Price](#27-negotiate-price) | How much more a customer has to order for a better price | Live |
+| 28 | [Margin Stress Test](#28-margin-stress-test) | What is left of the profit when suppliers or exchange rates get more expensive | Live |
+| 29 | [Process Insights](#29-process-insights) | How the requests really ran, with rework and waiting time | Live |
 
 ## Technical topics
 
@@ -174,9 +181,11 @@ Main design decisions:
 | Outbound HTTP calls with JSON | Mail service, geocoding and Gemini (5, 13, 15) |
 | CDS view entities with unions, calculations and time functions | Exceptions, deadlines, what-if and KPIs (7, 9, 17 to 19) |
 | CDS access control | Users see the sales organizations they are authorized for |
-| Extensions of SAP Fiori elements | Copilot, maps, version comparison, document flow, deal review, order tracker and approval record (6, 12 to 16, 20, 22, 24, 25) |
+| Extensions of SAP Fiori elements | Copilot, maps, version comparison, document flow, deal review, order tracker, approval record and price negotiation (6, 12 to 16, 20, 22, 24, 25, 27) |
 | Selection variants as tabs with counts | Work tabs (21) |
-| Custom SAPUI5 pages with charts | Management Dashboard, Discount Control (18, 23) |
+| Custom SAPUI5 pages with charts | Management Dashboard, Discount Control, Stock Allocation, Margin Stress Test, Process Insights (18, 23, 26, 28, 29) |
+| Own SAPUI5 control drawn with SVG | Process map (29) |
+| Calculation models separated from the screen | Tested with Node.js, price offers and cost tests with random data (26 to 29) |
 | Print styles for A4 | Approval Record (25) |
 
 ## Functions in detail
@@ -192,7 +201,7 @@ The start page of the app. Sales employees and approvers see every request with 
 | Frame | Meaning |
 |---|---|
 | 1 | Search and filters for approval ID, customer, status and editing status |
-| 2 | Approve and Reject for a selected request. **More** contains Refresh Sales Order, Remind Approver and Run SLA Check. **Go To** opens KPI Analytics, Order Tracker and Orders on Map |
+| 2 | Approve and Reject for a selected request. **More** contains Refresh Sales Order, Remind Approver and Run SLA Check. **Go To** opens KPI Analytics, Order Tracker, Stock Allocation and Orders on Map |
 | 3 | Sales Order created from the request |
 | 4 | Status of the request |
 | 5 | Overdue flag for requests that have waited 48 hours or longer |
@@ -594,15 +603,16 @@ A click on a marker lists the requests behind it:
 
 The second app starts with a chart and a table of all requests.
 
-![Donut chart and KPI table with legend, dimension switch, navigation and measures marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/17-kpi-analytics.png)
+![Donut chart and KPI table with legend, dimension switch, navigation, the open menu Analyses and the amounts marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/17-kpi-analytics.png)
 
 | Frame | Meaning |
 |---|---|
 | 1 | Requests by status |
 | 2 | Legend |
 | 3 | View By changes the dimension of the chart |
-| 4 | Navigation to the dashboard, Discount Control, the order KPIs and the list of requests |
-| 5 | Number of requests, net amount and discount amount |
+| 4 | Navigation to the dashboard, the analyses and the list of requests |
+| 5 | Menu with [Discount Control](#23-discount-control), [Margin Stress Test](#28-margin-stress-test), [Process Insights](#29-process-insights) and [Order KPIs](#19-order-kpis) |
+| 6 | Net amount and discount amount of each request |
 
 **Test:** the chart shows 23 approved, 7 canceled, 2 draft and 2 pending requests, together the 34 requests of the list.
 
@@ -775,6 +785,92 @@ One document with everything that led to a decision, for an audit or for the fil
 
 **Test:** all sections are filled, and the printed record has two A4 pages.
 
+### 26. Stock Allocation
+
+When the stock is not enough for all orders, someone has to decide which customer gets it. This page puts the stock of each plant against all approved orders that are not delivered yet and compares three rules. An expected receipt can be entered to see who would get it, before anything is promised to a customer.
+
+![Stock Allocation with key figures, stock and demand, three rules, the sequence of the orders and the order that gets the expected receipt marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/26-stock-allocation.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Orders that can ship now, orders in stock that are not ready, orders that wait, orders promised without stock, and products with too little stock |
+| 2 | Demand and stock per product and plant. In this test 10 PC are expected for one product |
+| 3 | Result of each rule. All three cover four orders, but the net amount is 3,800,000 JPY with the highest margin first and 1,000,070 JPY with the other two |
+| 4 | All orders in the sequence of the selected rule, with the covered quantity and the next step |
+| 5 | The order that gets the 10 PC. Its quantity is not confirmed yet, so the next step is a new availability check |
+
+| Rule | Who gets the stock first |
+|---|---|
+| Earliest requested date | The order that is due first |
+| Highest margin | The most profitable order. Orders with an unknown cost come after the others |
+| Most orders | Small orders, so that more customers are served |
+
+Orders with missing data, a credit block or a delivery block come last under every rule. With **Complete orders only** an order gets stock only when all of its items are covered. The page opens from **Go To** in the list. It only calculates and changes neither an order nor the stock.
+
+**Test:** 19 open orders, 3 can ship and 16 wait, 7 of them with a confirmed quantity but without stock. These figures and the results of all three rules were recalculated from the data of the service with the same result.
+
+### 27. Negotiate Price
+
+Customers often ask for a lower price after the first offer. Negotiate Price calculates how much more the customer has to order, so that the request earns the same profit at the lower price. It checks margin, approval limit and stock for this offer.
+
+![Negotiate Price with the discount slider, comparison of request and offer, chart of the needed quantity, highest discounts and the text for the customer marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/27-negotiate-price.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | The discount the customer asks for |
+| 2 | Request and offer side by side. For 23.5 % instead of 15 % the customer has to order 2 PC instead of 1 PC, and the profit is 72,000 instead of 70,000 JPY |
+| 3 | Quantity needed for each discount. For 30 % it is 7 PC, and the margin falls below 10 % |
+| 4 | Highest discounts for a bigger order that keep the profit and a margin of 10 % |
+| 5 | Text for the customer, ready to copy. It contains neither cost nor margin |
+
+The window opens from **More** on the request page. It only calculates: the new price still has to be requested and approved as usual.
+
+**Test:** the offers for four discounts, the needed quantities and the highest discounts were recalculated with the same result. At 35 % every unit is sold below cost, so there is no offer. For a request with several products the offer covers the whole order, and for a request without a known cost the window says that it cannot calculate an offer.
+
+### 28. Margin Stress Test
+
+Supplier prices and exchange rates change after a deal is approved, but the price for the customer stays. The stress test shows what is left of the profit of all open deals, and which deal makes a loss first.
+
+![Margin Stress Test with key figures, three cost sliders, margin curve, cost increase per deal and the table of deals marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/28-margin-stress-test.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Open deals, profit and margin after the test, deals below 10 % margin, and the cost increase that uses up the whole profit |
+| 2 | The assumptions: suppliers raise their prices by 5 %, 60 % of the cost is in a foreign currency, and this currency gets 10 % more expensive. The cost goes up by 11.3 %, and the profit falls from 390,000 to 4,670 JPY |
+| 3 | Margin of all deals for cost increases from 0 % to 30 %, compared with the minimum margin |
+| 4 | Cost increase that each deal can take until its margin falls below 10 % |
+| 5 | Every deal after the test, the weakest first, with the price increase it needs to get back to a margin of 10 % |
+
+Requests without a known cost and requests that are already below cost are left out. The page says how many there are and which ones to check. Deals with a delivered order are left out too, because their cost is final.
+
+**Test:** profit, margin, the break-even point of 11.4 % and the two deals at a loss were recalculated with the same result, also for a cost increase of 5 % without a currency effect.
+
+### 29. Process Insights
+
+The rules say how a request should run. Process Insights reads the log of every request and shows how it really ran: which way it took, how often it went back, and where it waited.
+
+![Process Insights with key figures, process map, paths, days per state and waiting requests marked](https://thinhhoang0108.github.io/SPIS-POC-Project/images/29-process-insights.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | Number of requests and different paths, share approved at the first attempt, share approved automatically, median time to a decision, requests that wait now, and the state with the most time |
+| 2 | Map of the process, drawn from the log. Each line shows how often a step was taken and its median time. Rework is dashed, a cancellation is dotted. The same figures are available as a table |
+| 3 | All paths, the most frequent first |
+| 4 | Days in each state, until the next state or still waiting |
+| 5 | Requests that wait now, the longest first. A click opens the request |
+
+A click on a path shows it in the map and lists its requests:
+
+![Process map with one selected path, the other steps are pale, and the request that took this path](https://thinhhoang0108.github.io/SPIS-POC-Project/images/29-process-path.png)
+
+| Frame | Meaning |
+|---|---|
+| 1 | The selected path: rejected once and returned once before the approval, 69.1 days in total |
+| 2 | The same path in the map, all other steps are pale |
+| 3 | The request that took this path |
+
+**Test:** the 34 requests, all steps, the key figures and the days per state were recalculated from the log with the same result. The demo requests were created for tests, so most steps took only minutes.
+
 ## Test results
 
 | Test run | Cases | Passed | Failed, fixed and passed again | Open | Not run |
@@ -782,6 +878,7 @@ One document with everything that led to a decision, for an audit or for the fil
 | Manual test cases, 19 to 21 December 2026 | 90 | 72 | 2 | 0 | 16 |
 | Live run on the deployed apps, 26 December 2026 | 21 | 18 | 3 | 0 | 0 |
 | Live run of version 28.12.2026, 29 December 2026 | 11 | 11 | 0 | 0 | 0 |
+| Live run of version 31.12.2026, 31 December 2026 | 13 | 13 | 0 | 0 | 0 |
 
 The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminders and the creation of Sales Orders, because these steps send mails and create documents in the SAP system. Their results come from the manual test cases.
 
@@ -834,6 +931,27 @@ The live runs did not repeat Submit, Approve, Reject, Return, Resubmit, reminder
 </details>
 
 <details>
+<summary>All 13 checks of the live run on 31 December</summary>
+
+| No. | Check | Result |
+|---|---|---|
+| 1 | Stock Allocation: key figures without an expected receipt | Passed: 3 orders can ship, 16 wait, 11 of 12 products are short |
+| 2 | Stock Allocation: 10 PC expected, all three rules | Passed: 1,000,070, 3,800,000 and 1,000,070 JPY |
+| 3 | Stock Allocation: a row opens the request, Back keeps the test | Passed |
+| 4 | Negotiate Price: discounts of 20 %, 23.5 % and 30 % | Passed: 2, 2 and 7 PC, with a margin warning at 30 % |
+| 5 | Negotiate Price: price below cost | Passed: no offer, the reason is shown |
+| 6 | Negotiate Price: several products, unknown cost | Passed: offer for the whole order, message without an offer |
+| 7 | Margin Stress Test: suppliers 5 % more expensive | Passed: 219,500 of 390,000 JPY left, margin 5.8 % |
+| 8 | Margin Stress Test: with 60 % foreign currency and a currency effect of 10 % | Passed: 4,670 JPY left, two deals at a loss |
+| 9 | Margin Stress Test: other currency, sales organization without an open deal | Passed |
+| 10 | Process Insights: key figures | Passed: 34 requests, 12 paths, 21 of 23 approved at the first attempt |
+| 11 | Process Insights: table view, a path in the map, a row opens the request | Passed |
+| 12 | Negotiate Price on a phone screen | Passed: all parts are readable, only the legend of the chart has to be scrolled |
+| 13 | Work tabs, Order Tracker, Discount Control, Order KPIs and dashboard after the update | Passed: same figures as before |
+
+</details>
+
+<details>
 <summary>Why 16 of the 90 manual cases were not run</summary>
 
 - The demo orders have no delivery, invoice or payment (3 cases).
@@ -861,6 +979,8 @@ Limits of the proof of concept:
 - Unit test classes exist, but they have not been run on the SAP system.
 - Freight rates are assumptions, and distances are straight lines.
 - A credit factor without data shows 0.00 points in the risk section, although it is left out of the total.
+- Stock Allocation uses the physical stock. Deliveries in process and planned receipts are not included, so an expected receipt is entered by hand.
+- Negotiate Price and the Margin Stress Test need the cost of the products. The share of the cost in a foreign currency is an assumption of the user.
 - The demo data contain test orders far below cost and old orders with wrong prices, so some figures are not realistic.
 
 ## Tools
